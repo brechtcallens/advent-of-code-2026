@@ -6,6 +6,16 @@ public class Day01Solver : BaseDaySolver
 
     protected override string SolvePart1(string[] input, bool isExample)
     {
+        return SolveGeneric(input, (x, y) => x > y);
+    }
+
+    protected override string SolvePart2(string[] input, bool isExample)
+    {
+        return SolveGeneric(input, (x, y) => x < y);
+    }
+
+    private String SolveGeneric(string[] input, Func<long, long, bool> compareFunction)
+    {
         var mapping = new Dictionary<string, long>();
         foreach (var id in input)
         {
@@ -22,15 +32,10 @@ public class Day01Solver : BaseDaySolver
         var maxes = new List<long>();
         for (int i = 0; i < 3; i++)
         {
-            var currentMaxPair = mapping.Aggregate((x, y) => x.Value > y.Value ? x : y);
+            var currentMaxPair = mapping.Aggregate((x, y) => compareFunction(x.Value, y.Value) ? x : y);
             maxes.Add(long.Parse(currentMaxPair.Key));
             mapping.Remove(currentMaxPair.Key);
         }
         return maxes.Aggregate((x, y) => x * y).ToString();
-    }
-
-    protected override string SolvePart2(string[] input, bool isExample)
-    {
-        throw new NotImplementedException();
     }
 }
