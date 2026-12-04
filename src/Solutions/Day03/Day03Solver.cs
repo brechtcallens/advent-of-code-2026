@@ -80,14 +80,19 @@ public class Day03Solver : BaseDaySolver
         var deltaY = bottomRight.Row - topLeft.Row;
         var deltaX = bottomRight.Col - topLeft.Col;
 
-        try
-        {
-            // Checking the diagionals by checking if the other two corners of the rotated square are trees.
-            return grid[topLeft.Row + deltaX][topLeft.Col - deltaY] == '#' && grid[bottomRight.Row + deltaX][bottomRight.Col - deltaY] == '#';
-        }
-        catch
+        Coordinate topRight = (topLeft.Row + deltaX, topLeft.Col - deltaY);
+        Coordinate bottomLeft = (bottomRight.Row + deltaX, bottomRight.Col - deltaY);
+
+        if (!IsInGrid(grid, topRight) || !IsInGrid(grid, bottomLeft))
         {
             return false;
         }
+
+        // Checking the diagionals by checking if the other two corners of the rotated square are trees.
+        return grid[topRight.Row][topRight.Col] == '#' && grid[bottomLeft.Row][bottomLeft.Col] == '#';
     }
+
+    private static bool IsInGrid(string[] grid, Coordinate coord) =>
+        coord.Row >= 0 && coord.Row < grid.Length &&
+        coord.Col >= 0 && coord.Col < grid[coord.Row].Length;
 }
