@@ -23,7 +23,13 @@ public class Day04Solver : BaseDaySolver
 
     protected override string SolvePart2(string[] input, bool isExample)
     {
-        throw new NotImplementedException("Missing implementation for part 2.");
+        var line = string.Join(null, input);
+        var count = 1;
+        while (!TryInstructions(count, line))
+        {
+            count++;
+        }
+        return count.ToString();
     }
 
     private static bool TryInstructions(int count, string input)
