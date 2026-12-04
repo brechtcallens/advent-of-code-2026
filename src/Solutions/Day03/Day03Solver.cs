@@ -17,11 +17,10 @@ public class Day03Solver : BaseDaySolver
                 var topLeftTree = trees[i];
                 var bottomRightTree = trees[j];
 
-                if (topLeftTree.Row < bottomRightTree.Row && 
+                if (topLeftTree.Row < bottomRightTree.Row &&
                     topLeftTree.Col < bottomRightTree.Col &&
                     IsTreeSquare(input, topLeftTree, bottomRightTree))
                 {
-                    Console.WriteLine($"{topLeftTree} - {bottomRightTree}");
                     squares++;
                 }
             }
@@ -31,7 +30,24 @@ public class Day03Solver : BaseDaySolver
 
     protected override string SolvePart2(string[] input, bool isExample)
     {
-        throw new NotImplementedException("Missing implementation for part 2.");
+        var squares = 0;
+        var trees = BuildTreesList(input);
+        for (int i = 0; i < trees.Count(); i++)
+        {
+            for (int j = i + 1; j < trees.Count(); j++)
+            {
+                var topLeftTree = trees[i];
+                var bottomRightTree = trees[j];
+
+                if (topLeftTree.Row <= bottomRightTree.Row && // Normal squares will have a straight line, hence <= to include them ...
+                    topLeftTree.Col < bottomRightTree.Col &&  // ... but not for col, otherwise we would count both horizontal and vertical lines of squares.
+                    IsRotatedTreeSquare(input, topLeftTree, bottomRightTree))
+                {
+                    squares++;
+                }
+            }
+        }
+        return squares.ToString();
     }
 
     private static IList<Coordinate> BuildTreesList(string[] grid)
@@ -57,5 +73,21 @@ public class Day03Solver : BaseDaySolver
             && grid[topLeft.Row][bottomRight.Col] == '#'                          // ^
             && grid[bottomRight.Row][topLeft.Col] == '#'                          // ^
             && grid[bottomRight.Row][bottomRight.Col] == '#';                     // ^
+    }
+
+    private static bool IsRotatedTreeSquare(string[] grid, Coordinate topLeft, Coordinate bottomRight)
+    {
+        var deltaY = bottomRight.Row - topLeft.Row;
+        var deltaX = bottomRight.Col - topLeft.Col;
+
+        try
+        {
+            // Checking the diagionals by checking if the other two corners of the rotated square are trees.
+            return grid[topLeft.Row + deltaX][topLeft.Col - deltaY] == '#' && grid[bottomRight.Row + deltaX][bottomRight.Col - deltaY] == '#';
+        }
+        catch
+        {
+            return false;
+        }
     }
 }
