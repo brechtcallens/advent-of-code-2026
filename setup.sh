@@ -43,6 +43,19 @@ public class Day${day_padded}Solver : BaseDaySolver
 EOF
 fi
 
+# Register the solver in the factory if it is not registered yet
+factory_file="src/Solutions/DaySolverFactory.cs"
+if grep -q "new Day${day_padded}Solver()" "$factory_file"; then
+   echo "Solver for day ${day} already registered in '$factory_file', skipping..."
+else
+   echo "Registering Day${day_padded}Solver in '$factory_file'"
+   last_using=$(grep -n "^using AdventOfCode2026\.Solutions\.Day" "$factory_file" | tail -n 1 | cut -d: -f1)
+   sed -i "${last_using}a using AdventOfCode2026.Solutions.Day${day_padded};" "$factory_file"
+   last_entry=$(grep -n "new Day[0-9]*Solver()" "$factory_file" | tail -n 1 | cut -d: -f1)
+   sed -i "${last_entry}s/)\$/),/" "$factory_file"
+   sed -i "${last_entry}a\\        new Day${day_padded}Solver()" "$factory_file"
+fi
+
 # Create example file if it does not exist yet
 example_file="${day_dir}/example.txt"
 if [ -f "$example_file" ]; then

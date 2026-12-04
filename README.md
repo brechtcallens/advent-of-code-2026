@@ -13,8 +13,7 @@ Steps to setup the project so one can solve/run these tasks. Make sure to run on
 
 Run the following code for each new day.
 
-1. Run `./setup.sh <day_nr>` to create the solver template and fetch the input into directory `src/Solutions/Day<day_nr>`.
+1. Run `./setup.sh <day_nr>` to create the solver template, register it in `src/Solutions/DaySolverFactory.cs` and fetch the input into directory `src/Solutions/Day<day_nr>`.
 2. Manually copy or fill in some input in the generated `example.txt` file.
-3. Add `Day<day_nr>Solver.cs` as a solver to the list of solvers in `src/Solutions/DaySolverFactory.cs`.
-4. Open the `Day<day_nr>Solver.cs` and solve it!
-5. Run `cd src && dotnet run -- solve <day_nr>` to solve the input file and `cd src && dotnet run -- solve <day_nr> --example` for the example input.
+3. Open the `Day<day_nr>Solver.cs` and solve it!
+4. Run `cd src && dotnet run -- solve <day_nr>` to solve the input file and `cd src && dotnet run -- solve <day_nr> --example` for the example input.
