@@ -13,7 +13,24 @@ public class Day05Solver : BaseDaySolver
         var instructions = ParseInstructions(input[0]);
 
         var visitedNumbers = new HashSet<int>();
-        FindNumbersRecursive(0, instructions, visitedNumbers, 3);
+
+        var currentNumbers = new Queue<int>([0]);
+        var nextNumbers = new Queue<int>();
+
+        for (int i = 0; i < 3; i++)
+        {
+            while (currentNumbers.Count > 0)
+            {
+                var number = currentNumbers.Dequeue();
+                foreach (var instruction in instructions)
+                {
+                    var newNumber = instruction(number);
+                    var newlyAdded = visitedNumbers.Add(newNumber);
+                    if (newlyAdded) nextNumbers.Enqueue(newNumber);
+                }
+            }
+            (currentNumbers, nextNumbers) = (nextNumbers, currentNumbers);
+        }
 
         return visitedNumbers.ToList().Sum().ToString();
     }
@@ -39,18 +56,6 @@ public class Day05Solver : BaseDaySolver
         }
 
         return visitedNumbers.ToList().Sum().ToString();
-    }
-
-    private void FindNumbersRecursive(int number, IEnumerable<Func<int, int>> instructions, HashSet<int> visitedNumbers, int count)
-    {
-        if (count == 0) return;
-
-        foreach (var instruction in instructions)
-        {
-            var newNumber = instruction(number);
-            visitedNumbers.Add(newNumber);
-            FindNumbersRecursive(newNumber, instructions, visitedNumbers, count - 1);
-        }
     }
 
     private IEnumerable<Func<int, int>> ParseInstructions(string input)
