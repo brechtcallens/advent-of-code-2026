@@ -1,0 +1,95 @@
+using System.Security;
+using System.Text;
+using System.Text.RegularExpressions;
+
+namespace AdventOfCode2026.Solutions.Day05;
+
+public class Day05Solver : BaseDaySolver
+{
+    public override int Day => 5;
+
+    protected override string SolvePart1(string[] input, bool isExample)
+    {
+        var instructions = ParseInstructions(input[0]);
+        
+        var visitedNumbers = new HashSet<int>();
+        FindNumbersRecursive(0, instructions, visitedNumbers, 3);
+
+        return visitedNumbers.ToList().Sum().ToString();
+    }
+
+    protected override string SolvePart2(string[] input, bool isExample)
+    {
+        throw new NotImplementedException("Missing implementation for part 2.");
+    }
+
+    private void FindNumbersRecursive(int number, IEnumerable<Func<int, int>> instructions, HashSet<int> visitedNumbers, int count)
+    {
+        if (count == 0) return;
+
+        foreach (var instruction in instructions)
+        {
+            var newNumber = instruction(number);
+            visitedNumbers.Add(newNumber);
+            FindNumbersRecursive(newNumber, instructions, visitedNumbers, count - 1);
+        }
+    }
+
+    private IEnumerable<Func<int, int>> ParseInstructions(string input)
+    {
+        var instructionPairs = new List<(MatchCollection Matches, Func<string, Func<int, int>> CreateInstruction)>()
+        {
+            (Regex.Matches(input, @"\[([0-9]*)\]"), CreateAppendInstruction),
+            (Regex.Matches(input, @"\[(\*[0-9]*)\]"), CreateMultiplyInstruction),
+            (Regex.Matches(input, @"\[(\/[0-9]*)\]"), CreateDivideInstruction),
+            (Regex.Matches(input, @"\[([0-9]*\-\>[0-9]*)\]"), CreateReplaceInstruction),
+            (Regex.Matches(input, @"\[(oct)\]"), CreateOctalInstruction),
+            (Regex.Matches(input, @"\[(bksp)\]"), CreateBackspaceInstruction),
+        };
+
+        return instructionPairs.SelectMany(pair => pair.Matches.Select(match => pair.CreateInstruction(match.Groups[1].Value)));
+    }
+
+    private Func<int, int> CreateAppendInstruction(string instruction)
+    {
+        var appendNumber = int.Parse(instruction);
+        return (number) => number == 0 ? appendNumber : number * 10 + appendNumber;
+    }
+
+    private Func<int, int> CreateMultiplyInstruction(string instruction)
+    {
+        var multiplyNumber = int.Parse(instruction[1..]);
+        return (number) => number * multiplyNumber;
+    }
+
+    private Func<int, int> CreateDivideInstruction(string instruction)
+    {
+        var divideNumber = int.Parse(instruction[1..]);
+        return (number) => number / divideNumber;
+    }
+
+    private Func<int, int> CreateReplaceInstruction(string instruction)
+    {
+        var parts = instruction.Split("->");
+        var (from, to) = (parts[0][0], parts[1][0]);
+        return (number) =>
+        {
+            var sb = new StringBuilder();
+            foreach (var character in number.ToString())
+            {
+                sb.Append(character == from ? to : character);
+            }
+            return int.Parse(sb.ToString());
+        };
+    }
+
+    private Func<int, int> CreateOctalInstruction(string instruction)
+    {
+        return (number) => int.Parse(Convert.ToString(number, 8));
+    }
+
+    private Func<int, int> CreateBackspaceInstruction(string instruction)
+    {
+        return (number) => number / 10;
+    }
+}
