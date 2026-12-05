@@ -22,22 +22,19 @@ public class Day05Solver : BaseDaySolver
     {
         var instructions = ParseInstructions(input[0]);
 
-        var visitedNumbers = new HashSet<int>() { 0 };
-        var foundNew = true;
-        while (foundNew)
-        {
-            foundNew = false;
-            var numbers = visitedNumbers.ToArray();
-            foreach (var number in numbers)
-            {
-                foreach (var instruction in instructions)
-                {
-                    var newNumber = instruction(number);
-                    if (newNumber > 9999) continue;
+        var visitedNumbers = new HashSet<int>([0]);
 
-                    var newlyAdded = visitedNumbers.Add(newNumber);
-                    foundNew |= newlyAdded;
-                }
+        var numbers = new Queue<int>([0]);
+        while (numbers.Count > 0)
+        {
+            var number = numbers.Dequeue();
+            foreach (var instruction in instructions)
+            {
+                var newNumber = instruction(number);
+                if (newNumber >= 10000) continue;
+
+                var newlyAdded = visitedNumbers.Add(newNumber);
+                if (newlyAdded) numbers.Enqueue(newNumber);
             }
         }
 
