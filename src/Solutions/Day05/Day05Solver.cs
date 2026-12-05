@@ -70,7 +70,7 @@ public class Day05Solver : BaseDaySolver
             (Regex.Matches(input, @"\[(bksp)\]"), CreateBackspaceInstruction),
         };
 
-        return instructionPairs.SelectMany(pair => pair.Matches.Select(match => pair.CreateInstruction(match.Groups[1].Value)));
+        return [.. instructionPairs.SelectMany(pair => pair.Matches.Select(match => pair.CreateInstruction(match.Groups[1].Value)))];
     }
 
     private Func<int, int> CreateAppendInstruction(string instruction)
