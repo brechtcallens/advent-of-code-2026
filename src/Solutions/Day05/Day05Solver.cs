@@ -11,7 +11,7 @@ public class Day05Solver : BaseDaySolver
     protected override string SolvePart1(string[] input, bool isExample)
     {
         var instructions = ParseInstructions(input[0]);
-        
+
         var visitedNumbers = new HashSet<int>();
         FindNumbersRecursive(0, instructions, visitedNumbers, 3);
 
@@ -20,7 +20,28 @@ public class Day05Solver : BaseDaySolver
 
     protected override string SolvePart2(string[] input, bool isExample)
     {
-        throw new NotImplementedException("Missing implementation for part 2.");
+        var instructions = ParseInstructions(input[0]);
+
+        var visitedNumbers = new HashSet<int>() { 0 };
+        var foundNew = true;
+        while (foundNew)
+        {
+            foundNew = false;
+            var numbers = visitedNumbers.ToArray();
+            foreach (var number in numbers)
+            {
+                foreach (var instruction in instructions)
+                {
+                    var newNumber = instruction(number);
+                    if (newNumber > 9999) continue;
+
+                    var newlyAdded = visitedNumbers.Add(newNumber);
+                    foundNew |= newlyAdded;
+                }
+            }
+        }
+
+        return visitedNumbers.ToList().Sum().ToString();
     }
 
     private void FindNumbersRecursive(int number, IEnumerable<Func<int, int>> instructions, HashSet<int> visitedNumbers, int count)
