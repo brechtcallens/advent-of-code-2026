@@ -4,6 +4,7 @@ using AdventOfCode2026.Solutions.Day03;
 using AdventOfCode2026.Solutions.Day04;
 using AdventOfCode2026.Solutions.Day05;
 using AdventOfCode2026.Solutions.Day06;
+using AdventOfCode2026.Solutions.Day07;
 
 namespace AdventOfCode2026.Solutions;
 
@@ -16,7 +17,8 @@ public class DaySolverFactory
         new Day03Solver(),
         new Day04Solver(),
         new Day05Solver(),
-        new Day06Solver()
+        new Day06Solver(),
+        new Day07Solver()
     ];
 
     private readonly Dictionary<int, IDaySolver> _solversDictionary =
