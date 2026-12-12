@@ -6,6 +6,7 @@ using AdventOfCode2026.Solutions.Day05;
 using AdventOfCode2026.Solutions.Day06;
 using AdventOfCode2026.Solutions.Day07;
 using AdventOfCode2026.Solutions.Day08;
+using AdventOfCode2026.Solutions.Day09;
 using AdventOfCode2026.Solutions.Day10;
 using AdventOfCode2026.Solutions.Day11;
 
@@ -23,6 +24,7 @@ public class DaySolverFactory
         new Day06Solver(),
         new Day07Solver(),
         new Day08Solver(),
+        new Day09Solver(),
         new Day10Solver(),
         new Day11Solver()
     ];
