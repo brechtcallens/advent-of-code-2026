@@ -61,14 +61,12 @@ public class Day07Solver : BaseDaySolver
     {
         if (positions.TryGetValue(position, out var positionsValue))
         {
-            Console.WriteLine($"{position} is at {positionsValue}");
             return positionsValue;
         }
         else if (diffPositions.TryGetValue(position, out var diffPositionsValue))
         {
             var fromCoordinate = FindCoordinateRecursively(diffPositionsValue.FromPosition, positions, diffPositions, betweenPositions);
             var coordinate = (fromCoordinate.Row + diffPositionsValue.Diff.Row, fromCoordinate.Col + diffPositionsValue.Diff.Col);
-            Console.WriteLine($"{position} is at {coordinate} (diff)");
             positions[position] = coordinate;
             return coordinate;
         }
@@ -79,7 +77,6 @@ public class Day07Solver : BaseDaySolver
             var rowDiff = (position2Coordinate.Row + position1Coordinate.Row) / 2;
             var colDiff = (position2Coordinate.Col + position1Coordinate.Col) / 2;
             var coordinate = (rowDiff, colDiff);
-            Console.WriteLine($"{position} is at {coordinate} (between)");
             positions[position] = coordinate;
             return coordinate;
         }

@@ -28,7 +28,7 @@ public abstract class BaseDaySolver : IDaySolver
                     ? SolvePart1(input, solveExample)
                     : SolvePart2(input, solveExample);
                 stopwatch.Stop();
-                Console.WriteLine($"SOLUTION: {solution} (elapsed: {stopwatch.Elapsed.TotalMilliseconds:F3}ms)");
+                Console.WriteLine($"⭐ SOLUTION: {solution} (elapsed: {stopwatch.Elapsed.TotalMilliseconds:F3}ms)");
             }
         }
     }

@@ -9,11 +9,12 @@ Command solveCommand = new("solve", "Solve the advent of code puzzle for a speci
 rootCommand.Subcommands.Add(solveCommand);
 
 // Command: ./AdventOfCode2026 solve <day>
-Argument<int> messageArgument = new("day")
+Argument<int> dayArgument = new("day")
 {
     Description = "Day of the puzzle to solve (e.g. 5)",
+    Arity = ArgumentArity.ZeroOrOne
 };
-solveCommand.Arguments.Add(messageArgument);
+solveCommand.Arguments.Add(dayArgument);
 
 // Command: ./AdventOfCode2026 solve <day> --part <part>
 Option<DayPart> partOption = new("--part", "-p")
@@ -38,13 +39,49 @@ Option<bool> exampleOption = new("--example", "-e")
 };
 solveCommand.Options.Add(exampleOption);
 
+// Command: ./AdventOfCode2026 solve --all
+Option<bool> allOption = new("--all", "-a")
+{
+    Description = "Solve all the puzzles (instead of providing a <day> argument)",
+    DefaultValueFactory = _ => false,
+};
+solveCommand.Options.Add(allOption);
+
 // Action for the solve command
+solveCommand.Validators.Add(parseResult =>
+{
+    var allProvided = parseResult.GetValue(allOption);
+    var dayProvided = parseResult.GetResult(dayArgument)?.Tokens.Count > 0;
+
+    if (!allProvided && !dayProvided)
+    {
+        parseResult.AddError("Specify a day or use --all.");
+    }
+
+    if (allProvided && dayProvided)
+    {
+        parseResult.AddError("Cannot specify both a day and --all.");
+    }
+});
 solveCommand.SetAction(parseResult =>
 {
-    var day = parseResult.GetRequiredValue(messageArgument);
-    var part = parseResult.GetValue(partOption);
+    var all = parseResult.GetValue(allOption);
     var solveExample = parseResult.GetValue(exampleOption);
-    new DaySolverFactory().GetSolver(day)?.Solve(part, solveExample);
+
+    if (all)
+    {
+        var daySolvers = DaySolverFactory.GetAllSolvers();
+        foreach (var daySolver in daySolvers)
+        {
+            daySolver.Solve(DayPart.Both, solveExample);
+        }
+    }
+    else
+    {
+        var day = parseResult.GetRequiredValue(dayArgument);
+        var part = parseResult.GetValue(partOption);
+        new DaySolverFactory().GetSolver(day)?.Solve(part, solveExample);
+    }
 });
 
 // Go!

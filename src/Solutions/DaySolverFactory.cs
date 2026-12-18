@@ -41,4 +41,6 @@ public class DaySolverFactory
         }
         return solver;
     }
+
+    public static IEnumerable<IDaySolver> GetAllSolvers() => _solvers;
 }
