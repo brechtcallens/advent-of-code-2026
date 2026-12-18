@@ -4,9 +4,27 @@ using System.Text.RegularExpressions;
 
 namespace AdventOfCode2026.Solutions.Day05;
 
-public class Day05Solver : BaseDaySolver
+public partial class Day05Solver : BaseDaySolver
 {
     public override int Day => 5;
+
+    [GeneratedRegex(@"\[([0-9]*)\]")]
+    private static partial Regex AppendInstructionRegex();
+
+    [GeneratedRegex(@"\[(\*[0-9]*)\]")]
+    private static partial Regex MultiplyInstructionRegex();
+
+    [GeneratedRegex(@"\[(\/[0-9]*)\]")]
+    private static partial Regex DivideInstructionRegex();
+
+    [GeneratedRegex(@"\[([0-9]*\-\>[0-9]*)\]")]
+    private static partial Regex ReplaceInstructionRegex();
+
+    [GeneratedRegex(@"\[(oct)\]")]
+    private static partial Regex OctalInstructionRegex();
+
+    [GeneratedRegex(@"\[(bksp)\]")]
+    private static partial Regex BackspaceInstructionRegex();
 
     protected override string SolvePart1(string[] input, bool isExample)
     {
@@ -62,12 +80,12 @@ public class Day05Solver : BaseDaySolver
     {
         var instructionPairs = new List<(MatchCollection Matches, Func<string, Func<int, int>> CreateInstruction)>()
         {
-            (Regex.Matches(input, @"\[([0-9]*)\]"), CreateAppendInstruction),
-            (Regex.Matches(input, @"\[(\*[0-9]*)\]"), CreateMultiplyInstruction),
-            (Regex.Matches(input, @"\[(\/[0-9]*)\]"), CreateDivideInstruction),
-            (Regex.Matches(input, @"\[([0-9]*\-\>[0-9]*)\]"), CreateReplaceInstruction),
-            (Regex.Matches(input, @"\[(oct)\]"), CreateOctalInstruction),
-            (Regex.Matches(input, @"\[(bksp)\]"), CreateBackspaceInstruction),
+            (AppendInstructionRegex().Matches(input), CreateAppendInstruction),
+            (MultiplyInstructionRegex().Matches(input), CreateMultiplyInstruction),
+            (DivideInstructionRegex().Matches(input), CreateDivideInstruction),
+            (ReplaceInstructionRegex().Matches(input), CreateReplaceInstruction),
+            (OctalInstructionRegex().Matches(input), CreateOctalInstruction),
+            (BackspaceInstructionRegex().Matches(input), CreateBackspaceInstruction),
         };
 
         return [.. instructionPairs.SelectMany(pair => pair.Matches.Select(match => pair.CreateInstruction(match.Groups[1].Value)))];

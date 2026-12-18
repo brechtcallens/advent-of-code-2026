@@ -1,6 +1,6 @@
 using System.Text;
 
-class CustomTimeLogger : TextWriter
+sealed class CustomTimeLogger : TextWriter
 {
     private readonly TextWriter _original;
 

@@ -49,10 +49,10 @@ public class Day06Solver : BaseDaySolver
             var rightParts = parts[1].Split(",").Select(int.Parse);
             foreach (var right in rightParts)
             {
-                if (!mapping.ContainsKey(left)) mapping.Add(left, new List<int>());
+                if (!mapping.ContainsKey(left)) mapping.Add(left, []);
                 mapping[left].Add(right);
 
-                if (!mapping.ContainsKey(right)) mapping.Add(right, new List<int>());
+                if (!mapping.ContainsKey(right)) mapping.Add(right, []);
                 mapping[right].Add(left);
             }
         }
@@ -97,6 +97,6 @@ public class Day06Solver : BaseDaySolver
         return (i - (2 * iDiff), j - (2 * jDiff));
     }
 
-    private static int GetElementAt(int[,] grid, int gridSize, int i, int j) => 
+    private static int GetElementAt(int[,] grid, int gridSize, int i, int j) =>
         i < 0 || i >= gridSize || j < 0 || j >= gridSize ? -1 : grid[i, j];
 }

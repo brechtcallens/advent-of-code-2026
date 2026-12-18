@@ -14,21 +14,21 @@ public class Day01Solver : BaseDaySolver
         return SolveGeneric(input, (x, y) => x < y);
     }
 
-    private String SolveGeneric(string[] input, Func<long, long, bool> compareFunction)
+    private static String SolveGeneric(string[] input, Func<long, long, bool> compareFunction)
     {
         var mapping = new Dictionary<string, long>();
         foreach (var id in input)
         {
-            if (mapping.ContainsKey(id))
+            if (mapping.TryGetValue(id, out long value))
             {
-                mapping[id]++;
+                mapping[id] = ++value;
             }
             else
             {
                 mapping[id] = 1;
             }
         }
-        
+
         var maxes = new List<long>();
         for (int i = 0; i < 3; i++)
         {

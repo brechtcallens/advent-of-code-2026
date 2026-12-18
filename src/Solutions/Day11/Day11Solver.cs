@@ -37,7 +37,7 @@ struct Instruction(long baseValue, ValueOperation valueOperation, CompareOperati
     public long compareValue = compareValue;
     public CompareOperation compareOperation = compareOperation;
 
-    public long Apply(long otherValue)
+    public readonly long Apply(long otherValue)
     {
         if (compareOperation == CompareOperation.None
             || (compareOperation == CompareOperation.Smaller && otherValue < compareValue)

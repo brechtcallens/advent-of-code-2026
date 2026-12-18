@@ -4,7 +4,7 @@ public class Day02Solver : BaseDaySolver
 {
     public override int Day => 2;
 
-    private string pattern = "roygbv";
+    private readonly string pattern = "roygbv";
 
     protected override string SolvePart1(string[] input, bool isExample)
     {
@@ -35,7 +35,7 @@ public class Day02Solver : BaseDaySolver
         for (int i = 0; i < characters.Length; i++)
         {
             var currentIndex = pattern.IndexOf(currentCharacter);
-            
+
             // Loop from best candidate to worst candidate until one is eligable
             var nextBestPotentialIndex = currentIndex + pattern.Length;
             while (!counts.ContainsKey(pattern[nextBestPotentialIndex % pattern.Length]) // ... there is no such character in the input

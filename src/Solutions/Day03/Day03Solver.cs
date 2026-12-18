@@ -10,9 +10,9 @@ public class Day03Solver : BaseDaySolver
     {
         var squares = 0;
         var trees = BuildTreesList(input);
-        for (int i = 0; i < trees.Count(); i++)
+        for (int i = 0; i < trees.Count; i++)
         {
-            for (int j = i + 1; j < trees.Count(); j++)
+            for (int j = i + 1; j < trees.Count; j++)
             {
                 var topLeftTree = trees[i];
                 var bottomRightTree = trees[j];
@@ -32,9 +32,9 @@ public class Day03Solver : BaseDaySolver
     {
         var squares = 0;
         var trees = BuildTreesList(input);
-        for (int i = 0; i < trees.Count(); i++)
+        for (int i = 0; i < trees.Count; i++)
         {
-            for (int j = i + 1; j < trees.Count(); j++)
+            for (int j = i + 1; j < trees.Count; j++)
             {
                 var topLeftTree = trees[i];
                 var bottomRightTree = trees[j];
@@ -50,7 +50,7 @@ public class Day03Solver : BaseDaySolver
         return squares.ToString();
     }
 
-    private static IList<Coordinate> BuildTreesList(string[] grid)
+    private static List<Coordinate> BuildTreesList(string[] grid)
     {
         var trees = new List<(int, int)>();
         for (int i = 0; i < grid.Length; i++)

@@ -54,7 +54,7 @@ public class Day07Solver : BaseDaySolver
         throw new NotImplementedException("Missing implementation for part 2.");
     }
 
-    private (int Row, int Col) FindCoordinateRecursively(string position,
+    private static (int Row, int Col) FindCoordinateRecursively(string position,
         Dictionary<string, (int Row, int Col)> positions,
         Dictionary<string, ((int Row, int Col) Diff, string FromPosition)> diffPositions,
         Dictionary<string, (string Position1, string Position2)> betweenPositions)
@@ -81,12 +81,12 @@ public class Day07Solver : BaseDaySolver
             var coordinate = (rowDiff, colDiff);
             Console.WriteLine($"{position} is at {coordinate} (between)");
             positions[position] = coordinate;
-            return coordinate; 
+            return coordinate;
         }
-        throw new Exception("Should really not end up here!");
+        throw new InvalidOperationException("Should really not end up here!");
     }
 
-    private (int Row, int Col) ParseCoordinate(string input)
+    private static (int Row, int Col) ParseCoordinate(string input)
     {
         var coordinateParts = input.Split(',').Select(int.Parse).ToArray();
         return (coordinateParts[0], coordinateParts[1]);

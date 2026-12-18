@@ -12,7 +12,7 @@ public class Day10Solver : BaseDaySolver
 
     protected override string SolvePart1(string[] input, bool isExample)
     {
-        var grids = new List<List<string>> { new List<string>() };
+        var grids = new List<List<string>> { new() };
         foreach (var line in input)
         {
             if (line.Trim().Length == 0)
@@ -23,7 +23,7 @@ public class Day10Solver : BaseDaySolver
         }
 
         return grids
-            .Select(grid => SolveGrid(grid.ToArray()))
+            .Select(grid => SolveGrid([.. grid]))
             .Aggregate(1L, (partialResult1, partialResult2) => partialResult1 * partialResult2, result => result.ToString());
     }
 
